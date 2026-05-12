@@ -1,0 +1,594 @@
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #2D4A3E;
+    --green-light: #3D6B5A;
+    --green-dark: #1A2E26;
+    --gold: #B8973A;
+    --gold-light: #D4AF55;
+    --gold-pale: #F0E6C0;
+    --charcoal: #3A3D40;
+    --charcoal-light: #5A5E62;
+    --charcoal-pale: #E8E9EA;
+    --white: #FAFAF8;
+    --text: #1A2E26;
+    --text-muted: #5A6B62;
+  }
+
+  body { background: transparent; font-family: var(--font-sans, system-ui, sans-serif); color: var(--text); }
+
+  .page { width: 100%; overflow: hidden; }
+
+  /* HERO */
+  .hero {
+    background: var(--green-dark);
+    padding: 3rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    border-radius: var(--border-radius-lg, 12px);
+    margin-bottom: 2px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .logo-name {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+
+  .logo-name span { color: var(--gold); }
+
+  .hero-title {
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--white);
+    line-height: 1.25;
+    max-width: 520px;
+    margin: 0 auto 1rem;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 15px;
+    color: #A0B5AC;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .hero-cta:hover { background: var(--gold-light); }
+
+  /* SECTION BASE */
+  .section {
+    padding: 3rem 2rem;
+    background: var(--white);
+  }
+
+  .section.alt {
+    background: var(--charcoal-pale);
+  }
+
+  .section.dark {
+    background: var(--green-dark);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .section.dark .section-title { color: var(--white); }
+
+  .section-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: center;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+    line-height: 1.7;
+  }
+
+  .section.dark .section-desc { color: #A0B5AC; }
+
+  /* SOBRE */
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .about-card {
+    background: var(--white);
+    border: 0.5px solid var(--charcoal-pale);
+    border-radius: var(--border-radius-lg, 12px);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .about-icon {
+    width: 36px; height: 36px;
+    background: #EAF3EE;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green);
+    font-size: 18px;
+  }
+
+  .about-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .about-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* MVV */
+  .mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .mvv-card {
+    background: var(--white);
+    border: 0.5px solid rgba(184,151,58,0.3);
+    border-top: 3px solid var(--gold);
+    border-radius: var(--border-radius-lg, 12px);
+    padding: 1.5rem 1.25rem;
+  }
+
+  .mvv-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .mvv-card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .mvv-card p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .valores-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .valores-list li {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .valores-list li::before {
+    content: '';
+    display: block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* MASCOTE */
+  .mascote-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .mascote-svg-container {
+    background: var(--green);
+    border-radius: 50%;
+    width: 180px; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    border: 3px solid var(--gold);
+  }
+
+  .mascote-info {
+    text-align: center;
+    max-width: 380px;
+  }
+
+  .mascote-name {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .mascote-name span { color: var(--gold); }
+
+  .mascote-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .mascote-traits {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .trait {
+    background: #EAF3EE;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* CONTATO */
+  .contact-card {
+    background: var(--green);
+    border-radius: var(--border-radius-lg, 12px);
+    border: 0.5px solid rgba(184,151,58,0.3);
+    padding: 2rem;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-icon-wrap {
+    width: 40px; height: 40px;
+    background: rgba(184,151,58,0.2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-light);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-label {
+    font-size: 11px;
+    color: #6A9E8A;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .contact-value {
+    font-size: 14px;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .contact-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .contact-form-row.full { grid-template-columns: 1fr; }
+
+  .contact-input {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 0.5px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--white);
+    font-size: 13px;
+    outline: none;
+    transition: border 0.15s;
+    font-family: inherit;
+  }
+
+  .contact-input::placeholder { color: #6A9E8A; }
+  .contact-input:focus { border-color: var(--gold); }
+
+  textarea.contact-input { resize: none; height: 90px; }
+
+  .contact-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--green-dark);
+    border: none;
+    border-radius: 8px;
+    padding: 11px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 6px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.15s;
+  }
+
+  .contact-btn:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  .footer {
+    background: var(--green-dark);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    border-radius: 0 0 var(--border-radius-lg, 12px) var(--border-radius-lg, 12px);
+  }
+
+  .footer p {
+    font-size: 12px;
+    color: #4A7060;
+  }
+
+  .footer span { color: var(--gold); }
+
+  /* DIVIDER */
+  .gold-divider {
+    height: 2px;
+    background: var(--gold);
+    width: 40px;
+    margin: 0.75rem auto 1.5rem;
+    border-radius: 2px;
+  }
+</style>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-area">
+      <div class="logo-icon">🐆</div>
+      <div class="logo-name">Task<span>Link</span></div>
+    </div>
+    <h1 class="hero-title">Agendamentos inteligentes para sua <em>clínica estética</em></h1>
+    <p class="hero-sub">Organize sua agenda, reduza faltas e encante seus clientes com uma plataforma feita para o universo da estética.</p>
+    <button class="hero-cta">
+      <i class="ti ti-calendar" aria-hidden="true"></i>
+      Começar agora
+    </button>
+  </div>
+
+  <!-- SOBRE -->
+  <div class="section alt">
+    <p class="section-label">Sobre</p>
+    <h2 class="section-title">O que é a TaskLink?</h2>
+    <div class="gold-divider"></div>
+    <p class="section-desc">Somos uma plataforma de agendamento online especializada em clínicas estéticas, unindo tecnologia e praticidade para transformar a gestão do seu negócio.</p>
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon"><i class="ti ti-calendar-check" aria-hidden="true"></i></div>
+        <h3>Agendamento online</h3>
+        <p>Seus clientes agendam a qualquer hora, diretamente pelo celular.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="ti ti-bell" aria-hidden="true"></i></div>
+        <h3>Lembretes automáticos</h3>
+        <p>Reduza faltas com notificações automáticas por WhatsApp e e-mail.</p>
+      </div>
+      <div class="about-card">
+        <div class="about-icon"><i class="ti ti-chart-bar" aria-hidden="true"></i></div>
+        <h3>Gestão completa</h3>
+        <p>Visualize sua agenda, histórico de clientes e desempenho em um só lugar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MVV -->
+  <div class="section">
+    <p class="section-label">MVV</p>
+    <h2 class="section-title">Missão, Visão e Valores</h2>
+    <div class="gold-divider"></div>
+    <div class="mvv-grid">
+      <div class="mvv-card">
+        <div class="mvv-tag">Missão</div>
+        <h3>Por que existimos</h3>
+        <p>Simplificar a gestão de clínicas estéticas por meio de tecnologia acessível, permitindo que profissionais foquem no que mais importa: cuidar das pessoas.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="mvv-tag">Visão</div>
+        <h3>Para onde vamos</h3>
+        <p>Ser a plataforma de agendamento mais confiável do setor estético no Brasil, presente em cada clínica que valoriza eficiência e experiência do cliente.</p>
+      </div>
+      <div class="mvv-card">
+        <div class="mvv-tag">Valores</div>
+        <h3>Como nos guiamos</h3>
+        <ul class="valores-list">
+          <li>Inovação com propósito</li>
+          <li>Transparência e confiança</li>
+          <li>Foco no cliente</li>
+          <li>Agilidade e precisão</li>
+          <li>Impacto real no negócio</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MASCOTE -->
+  <div class="section alt">
+    <p class="section-label">Mascote</p>
+    <h2 class="section-title">Conheça a Link</h2>
+    <div class="gold-divider"></div>
+    <div class="mascote-wrap">
+      <div class="mascote-svg-container">
+        <svg width="130" height="130" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Link, a onça mascote da TaskLink">
+          <title>Link — mascote TaskLink</title>
+          <!-- corpo -->
+          <ellipse cx="65" cy="80" rx="32" ry="28" fill="#C8A84B"/>
+          <!-- cabeça -->
+          <circle cx="65" cy="50" r="28" fill="#D4AF55"/>
+          <!-- manchas corpo -->
+          <ellipse cx="52" cy="82" rx="7" ry="5" fill="#8B6B1A" opacity="0.5"/>
+          <ellipse cx="78" cy="82" rx="7" ry="5" fill="#8B6B1A" opacity="0.5"/>
+          <ellipse cx="65" cy="95" rx="6" ry="4" fill="#8B6B1A" opacity="0.4"/>
+          <!-- orelhas -->
+          <ellipse cx="42" cy="26" rx="10" ry="12" fill="#D4AF55" transform="rotate(-15,42,26)"/>
+          <ellipse cx="88" cy="26" rx="10" ry="12" fill="#D4AF55" transform="rotate(15,88,26)"/>
+          <ellipse cx="42" cy="26" rx="5" ry="7" fill="#B8973A" opacity="0.6" transform="rotate(-15,42,26)"/>
+          <ellipse cx="88" cy="26" rx="5" ry="7" fill="#B8973A" opacity="0.6" transform="rotate(15,88,26)"/>
+          <!-- manchas cabeça -->
+          <circle cx="50" cy="44" r="5" fill="#8B6B1A" opacity="0.4"/>
+          <circle cx="80" cy="44" r="5" fill="#8B6B1A" opacity="0.4"/>
+          <circle cx="60" cy="38" r="3" fill="#8B6B1A" opacity="0.3"/>
+          <circle cx="70" cy="38" r="3" fill="#8B6B1A" opacity="0.3"/>
+          <!-- focinho -->
+          <ellipse cx="65" cy="58" rx="14" ry="10" fill="#F0E6C0"/>
+          <!-- nariz -->
+          <ellipse cx="65" cy="53" rx="4" ry="3" fill="#3A2A08"/>
+          <!-- olhos -->
+          <circle cx="55" cy="46" r="5" fill="#1A2E26"/>
+          <circle cx="75" cy="46" r="5" fill="#1A2E26"/>
+          <circle cx="56.5" cy="44.5" r="1.5" fill="white"/>
+          <circle cx="76.5" cy="44.5" r="1.5" fill="white"/>
+          <!-- sorriso -->
+          <path d="M59 60 Q65 65 71 60" stroke="#3A2A08" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- bigodes -->
+          <line x1="51" y1="57" x2="40" y2="54" stroke="#8B6B1A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="51" y1="59" x2="40" y2="59" stroke="#8B6B1A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="79" y1="57" x2="90" y2="54" stroke="#8B6B1A" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="79" y1="59" x2="90" y2="59" stroke="#8B6B1A" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- colar com ícone -->
+          <rect x="52" y="104" width="26" height="14" rx="7" fill="#B8973A"/>
+          <text x="65" y="114" text-anchor="middle" font-size="8" fill="#1A2E26" font-weight="500">LINK</text>
+        </svg>
+      </div>
+      <div class="mascote-info">
+        <p class="mascote-name">Olá, eu sou a <span>Link!</span></p>
+        <p class="mascote-desc">Uma onça pintada ágil, perspicaz e cheia de energia. Assim como a TaskLink, a Link está sempre pronta para agilizar, conectar e transformar a experiência de quem cuida e de quem é cuidado.</p>
+        <div class="mascote-traits">
+          <span class="trait">Ágil</span>
+          <span class="trait">Confiável</span>
+          <span class="trait">Brasileira</span>
+          <span class="trait">Inovadora</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTATO -->
+  <div class="section dark">
+    <p class="section-label">Contato</p>
+    <h2 class="section-title">Fale com a gente</h2>
+    <div class="gold-divider"></div>
+    <p class="section-desc">Pronto para transformar a gestão da sua clínica? Entre em contato ou envie uma mensagem.</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="contact-icon-wrap"><i class="ti ti-mail" aria-hidden="true"></i></div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-value">contato@tasklink.com.br</p>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon-wrap"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></div>
+        <div>
+          <p class="contact-label">WhatsApp</p>
+          <p class="contact-value">(11) 9 0000-0000</p>
+        </div>
+      </div>
+      <div class="contact-row" style="border-bottom:none; margin-bottom:1rem;">
+        <div class="contact-icon-wrap"><i class="ti ti-map-pin" aria-hidden="true"></i></div>
+        <div>
+          <p class="contact-label">Localização</p>
+          <p class="contact-value">São Paulo, Brasil</p>
+        </div>
+      </div>
+      <div class="contact-form-row">
+        <input type="text" class="contact-input" placeholder="Seu nome" />
+        <input type="text" class="contact-input" placeholder="Email" />
+      </div>
+      <div class="contact-form-row full">
+        <textarea class="contact-input" placeholder="Sua mensagem..."></textarea>
+      </div>
+      <button class="contact-btn">
+        <i class="ti ti-send" aria-hidden="true"></i>
+        Enviar mensagem
+      </button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>© 2026 <span>TaskLink</span> — Todos os direitos reservados.</p>
+  </div>
+
+</div>
